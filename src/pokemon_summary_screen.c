@@ -193,6 +193,7 @@ static void SetDefaultTilemaps(void);
 static void CloseSummaryScreen(u8);
 static void Task_HandleInput(u8);
 static void ChangeSummaryPokemon(u8, s8);
+static void ChangeMoveRelearnerCategory(s8);
 static void Task_ChangeSummaryMon(u8);
 static s8 AdvanceMonIndex(s8);
 static s8 AdvanceMultiBattleMonIndex(s8);
@@ -757,6 +758,9 @@ static const TaskFunc sTextPrinterTasks[] =
 };
 
 static const u8 sText_Relearn[] = _("{START_BUTTON} RELEARN"); // future note: don't decap this, because it mimics the summary screen BG graphics which will not get decapped
+static const u8 sText_EggMoves[] = _("{START_BUTTON} EGG");
+static const u8 sText_TMMoves[] = _("{START_BUTTON} TM");
+static const u8 sText_TutorMoves[] = _("{START_BUTTON} TUTOR");
 
 static const u8 sMemoNatureTextColor[] = _("{COLOR LIGHT_RED}{SHADOW GREEN}");
 static const u8 sMemoMiscTextColor[] = _("{COLOR WHITE}{SHADOW DARK_GRAY}"); // This is also affected by palettes, apparently
@@ -1732,7 +1736,15 @@ static void ClearStatLabel(u32 length, u32 statsCoordX, u32 statsCoordY)
 
 static void HandleMoveRelearnerInput(u8 taskId)
 {
-    if (JOY_NEW(START_BUTTON))
+    if (JOY_NEW(L_BUTTON))
+    {
+        ChangeMoveRelearnerCategory(-1);
+    }
+    else if (JOY_NEW(R_BUTTON))
+    {
+        ChangeMoveRelearnerCategory(1);
+    }
+    else if (JOY_NEW(START_BUTTON))
     {
         sMonSummaryScreen->callback = CB2_InitLearnMove;
         gRelearnMode = sMonSummaryScreen->currPageIndex;
@@ -1957,6 +1969,22 @@ static void UpdateMoveRelearnerState(void)
         }
     }
     UpdateRelearnPrompt();
+}
+
+static void ChangeMoveRelearnerCategory(s8 direction)
+{
+    for (u32 i = 1; i < MOVE_RELEARNER_COUNT; i++)
+    {
+        s32 state = ((s32)gMoveRelearnerState + direction * (s32)i + MOVE_RELEARNER_COUNT) % MOVE_RELEARNER_COUNT;
+        if (HasAnyRelearnableMoves(state))
+        {
+            gMoveRelearnerState = state;
+            sMonSummaryScreen->hasRelearnableMoves = TRUE;
+            UpdateRelearnPrompt();
+            PlaySE(SE_SELECT);
+            return;
+        }
+    }
 }
 
 static void ChangeSummaryPokemon(u8 taskId, s8 delta)
@@ -4975,7 +5003,22 @@ static void UpdateRelearnPrompt(void)
         return;
 
     const u8 *relearnText;
-    relearnText = sText_Relearn;
+
+    switch (gMoveRelearnerState)
+    {
+    case MOVE_RELEARNER_EGG_MOVES:
+        relearnText = sText_EggMoves;
+        break;
+    case MOVE_RELEARNER_TM_MOVES:
+        relearnText = sText_TMMoves;
+        break;
+    case MOVE_RELEARNER_TUTOR_MOVES:
+        relearnText = sText_TutorMoves;
+        break;
+    default:
+        relearnText = sText_Relearn;
+        break;
+    }
 
     s32 relearnTextXPos = GetStringRightAlignXOffset(FONT_SMALL, relearnText, TILE_WIDTH * sSummaryTemplate[PSS_LABEL_WINDOW_PROMPT_RELEARN].width);
     PrintTextOnWindowWithFont(PSS_LABEL_WINDOW_PROMPT_RELEARN, relearnText, relearnTextXPos, 4, 0, 0, FONT_SMALL);
