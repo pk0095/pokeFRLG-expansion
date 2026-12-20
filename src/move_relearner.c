@@ -22,6 +22,7 @@
 #include "party_menu.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
+#include "stat_editor.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
@@ -562,6 +563,15 @@ static void Task_MoveRelearner_Quit(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
+
+    if (gRelearnMode == RELEARN_MODE_STAT_EDITOR)
+    {
+        FreeMoveRelearnerResources();
+        gRelearnMode = RELEARN_MODE_NONE;
+        DestroyTask(taskId);
+        StatEditor_ReturnFromMoveRelearner();
+        return;
+    }
 
     if (gInitialSummaryScreenCallback != NULL)
     {

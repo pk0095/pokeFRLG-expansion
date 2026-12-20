@@ -8,6 +8,7 @@
 #include "battle_factory.h"
 #include "bg.h"
 #include "swsh_summary_screen.h"
+#include "stat_editor.h"
 #include "comfy_anim.h"
 #include "contest.h"
 #include "contest_effect.h"
@@ -499,9 +500,11 @@ static void TrySetInfoPageIcons(void);
 static void RunMonAnimTimer(void);
 static bool32 ShouldShowMoveRelearner(void);
 static bool32 ShouldShowRename(void);
+static bool32 ShouldShowStatEditor(void);
 static void ShowCancelOrRenamePrompt(void);
 static void CB2_ReturnToSummaryScreenFromNamingScreen(void);
 static void CB2_PssChangePokemonNickname(void);
+static void CB2_PssOpenStatEditor(void);
 static void UpdateMoveRelearnerState(void);
 static void PrintRightAlignedPrompt(u8, u8, const u8*, int, u8);
 
@@ -2741,6 +2744,23 @@ static void Task_HandleInput(u8 taskId)
                 {
                     gSpecialVar_0x8004 = sMonSummaryScreen->curMonIndex;
                 }
+                StopPokemonAnimations();
+                PlaySE(SE_SELECT);
+                BeginCloseSummaryScreen(taskId);
+            }
+            else if (sMonSummaryScreen->currPageIndex == SWSH_PSS_PAGE_SKILLS && ShouldShowStatEditor())
+            {
+                if (sMonSummaryScreen->isBoxMon)
+                {
+                    gSpecialVar_0x8004 = PC_MON_CHOSEN;
+                    gSpecialVar_MonBoxPos = sMonSummaryScreen->curMonIndex;
+                    gSpecialVar_MonBoxId = StorageGetCurrentBox();
+                }
+                else
+                {
+                    gSpecialVar_0x8004 = sMonSummaryScreen->curMonIndex;
+                }
+                sMonSummaryScreen->callback = CB2_PssOpenStatEditor;
                 StopPokemonAnimations();
                 PlaySE(SE_SELECT);
                 BeginCloseSummaryScreen(taskId);
@@ -6773,6 +6793,17 @@ static void UpdateMoveSlotPalette(void)
     }
 }
 
+static inline bool32 ShouldShowStatEditor(void)
+{
+    return (P_STAT_EDITOR_ENABLE
+         && (P_STAT_EDITOR_ALWAYS || FlagGet(P_FLAG_STAT_EDITOR_GET))
+         && P_SUMMARY_SCREEN_STAT_EDITOR
+         && !sMonSummaryScreen->lockMovesFlag
+         && sMonSummaryScreen->mode != SUMMARY_MODE_BOX_CURSOR
+         && !InBattleFactory()
+         && !InSlateportBattleTent());
+}
+
 static inline bool32 ShouldShowMoveRelearner(void)
 {
     return (P_SUMMARY_SCREEN_MOVE_RELEARNER
@@ -6848,6 +6879,11 @@ static void CB2_ReturnToSummaryScreenFromNamingScreen(void)
 static void CB2_PssChangePokemonNickname(void)
 {
     ChangePokemonNicknameWithCallback(CB2_ReturnToSummaryScreenFromNamingScreen);
+}
+
+static void CB2_PssOpenStatEditor(void)
+{
+    StatEditor_Init(CB2_ReturnToSwShSummaryScreenFromStatEditor);
 }
 
 #endif

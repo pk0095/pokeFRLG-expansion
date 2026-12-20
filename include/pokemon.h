@@ -784,6 +784,7 @@ void CreateEnemyEventMon(void);
 void CalculateMonStats(struct Pokemon *mon);
 void CalculateMonStatsCont(struct Pokemon *mon, bool32 updateSpeedStat);
 void BoxMonToMon(const struct BoxPokemon *src, struct Pokemon *dest);
+void CalculateBoxMonStats(struct BoxPokemon *boxMon, bool32 wasFainted);
 u8 GetLevelFromMonExp(struct Pokemon *mon);
 u8 GetLevelFromBoxMonExp(struct BoxPokemon *boxMon);
 u16 GiveMoveToMon(struct Pokemon *mon, enum Move move);

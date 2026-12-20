@@ -1470,6 +1470,23 @@ void BoxMonToMon(const struct BoxPokemon *src, struct Pokemon *dest)
     SetMonData(dest, MON_DATA_HP, &value);
 }
 
+void CalculateBoxMonStats(struct BoxPokemon *boxMon, bool32 wasFainted)
+{
+    struct Pokemon mon;
+    u32 hpLost = GetBoxMonData(boxMon, MON_DATA_HP_LOST);
+    u32 maxHP;
+    u32 currentHP;
+
+    BoxMonToMon(boxMon, &mon);
+
+    maxHP = GetMonData(&mon, MON_DATA_MAX_HP);
+    currentHP = wasFainted ? 0 : ((hpLost >= maxHP) ? 0 : maxHP - hpLost);
+    SetMonData(&mon, MON_DATA_HP, &currentHP);
+
+    hpLost = GetMonData(&mon, MON_DATA_HP_LOST);
+    SetBoxMonData(boxMon, MON_DATA_HP_LOST, &hpLost);
+}
+
 u8 GetLevelFromMonExp(struct Pokemon *mon)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
