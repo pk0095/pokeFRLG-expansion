@@ -2,7 +2,7 @@ static const struct SafariData sSafariZones[SAFARI_EVENT_COUNT] = {
     [SAFARI_EVENT_NONE] = {0},
     [SAFARI_EVENT_HOENN] = {
         .actions = SAFARI_ACTIONS_RSE,
-        .startingBalls = 30,
+        .startingBalls = 99,
         .startingSteps = 500,
         .catchMultiplier = 150,
         .exitWarp = {
@@ -13,7 +13,7 @@ static const struct SafariData sSafariZones[SAFARI_EVENT_COUNT] = {
     },
     [SAFARI_EVENT_KANTO] = {
         .actions = SAFARI_ACTIONS_FRLG,
-        .startingBalls = 30,
+        .startingBalls = 99,
         .startingSteps = 600,
         .catchMultiplier = 150,
         .exitWarp = {
