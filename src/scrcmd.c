@@ -2320,16 +2320,22 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
         return FALSE;
 
     move = FieldMove_GetMoveId(fieldMove);
+    bool32 isHM = IsMoveHM(move); // HMs don't need to be taught
     for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
     {
         enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
         if (!species)
             break;
-        if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG) && MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], move) == TRUE)
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+            continue;
+
+        bool32 knowsMove = MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], move);
+        if (knowsMove || (isHM && gSpecialVar_Result == PARTY_SIZE))
         {
             gSpecialVar_Result = i;
             gSpecialVar_0x8004 = species;
-            break;
+            if (knowsMove)
+                break;
         }
     }
 

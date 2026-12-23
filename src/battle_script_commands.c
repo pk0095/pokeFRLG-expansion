@@ -3573,10 +3573,24 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
     }
     else
     {
-        const struct TrainerMon *party = GetTrainerPartyFromId(trainerId);
-        if (party == NULL)
+        u8 partyId;
+        s32 i;
+
+        if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS)
+         && trainerId == TRAINER_BATTLE_PARAM.opponentB)
+            partyId = B_TRAINER_OPPONENT_B;
+        else
+            partyId = B_TRAINER_OPPONENT_A;
+
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (IsMonValidForBattle(&gParties[partyId][i]))
+                lastMonLevel = GetMonData(&gParties[partyId][i], MON_DATA_LEVEL);
+        }
+
+        if (lastMonLevel == 0)
             return 20;
-        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
+
         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 
         if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))

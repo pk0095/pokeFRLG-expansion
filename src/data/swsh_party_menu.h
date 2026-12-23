@@ -271,7 +271,7 @@ static const struct WindowTemplate sShowcaseMultiPartyMenuWindowTemplate_SwSh[] 
 
 // mont note: only one of these show at a time
 #define WIN_POPUP_BASE              (WIN_PROMPT_BASE + WIN_PROMPT_TILES)
-#define WIN_POPUP_TILES             168
+#define WIN_POPUP_TILES             180
 
 // WIN_ACTIONS_W/_H/_TILES handled in swsh_party_menu.c with MAX_PARTY_MENU_ACTIONS
 #define WIN_ITEM_GIVE_TAKE_W        6
@@ -631,6 +631,7 @@ struct
     [MENU_TAKE_MAIL]       = {COMPOUND_STRING("Take"),            CursorCb_TakeMail},
     [MENU_READ]            = {COMPOUND_STRING("Read"),            CursorCb_Read},
     [MENU_CANCEL2]         = {COMPOUND_STRING("Cancel"),          CursorCb_Cancel2},
+    [MENU_HM_LIST]         = {COMPOUND_STRING("Field Moves"),     CursorCb_HMList},
     [MENU_SHIFT]           = {COMPOUND_STRING("Shift"),           CursorCb_SendMon},
     [MENU_SEND_OUT]        = {COMPOUND_STRING("Send Out"),        CursorCb_SendMon},
     [MENU_ENTER]           = {COMPOUND_STRING("Enter"),           CursorCb_Enter},

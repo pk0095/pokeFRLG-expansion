@@ -121,6 +121,7 @@ enum {
     MENU_CATALOG_MOWER,
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
+    MENU_HM_LIST,
     MENU_FIELD_MOVES
 };
 
@@ -245,7 +246,7 @@ struct PartyMoveSlot
 #define WIN_ACTIONS_W               10
 #define PARTY_ACTIONS_BOTTOM_ROW    19
 #define PARTY_ACTIONS_ROW_HEIGHT    2
-#define MAX_PARTY_MENU_ACTIONS      8  // action menu max number of options
+#define MAX_PARTY_MENU_ACTIONS      9  // action menu max number of options
 #define WIN_ACTIONS_H               (PARTY_ACTIONS_ROW_HEIGHT * MAX_PARTY_MENU_ACTIONS)
 #define WIN_ACTIONS_TILES           (WIN_ACTIONS_W * WIN_ACTIONS_H)
 
@@ -637,6 +638,7 @@ static void CursorCb_Summary(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
+static void CursorCb_HMList(u8);
 static void CursorCb_Give(u8);
 static void CursorCb_TakeItem(u8);
 static void CursorCb_MoveItem(u8);
@@ -3614,15 +3616,24 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
 
-    // Add field moves to action list
+    // HMs go in the Field Moves submenu
+    for (j = 0; j < FIELD_MOVES_COUNT; j++)
+    {
+        if (IsMoveHM(FieldMove_GetMoveId(j)) && IsFieldMoveUnlocked(j))
+        {
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_HM_LIST);
+            break;
+        }
+    }
+
+    // Other field moves the mon knows
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        for (j = 0; j != FIELD_MOVES_COUNT; j++)
-        {
-            if (!FieldMove_IsVisible(j))
-                continue;
+        enum Move move = GetMonData(&mons[slotId], i + MON_DATA_MOVE1);
 
-            if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
+        for (j = 0; j < FIELD_MOVES_COUNT; j++)
+        {
+            if (move == FieldMove_GetMoveId(j) && !IsMoveHM(move) && FieldMove_IsVisible(j))
             {
                 AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
                 break;
@@ -4321,6 +4332,24 @@ static void CursorCb_Cancel1(u8 taskId)
     PlaySE(SE_SELECT);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     gTasks[taskId].func = Task_HandleChooseMonInput;
+}
+
+static void CursorCb_HMList(u8 taskId)
+{
+    u32 j;
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    sPartyMenuInternal->numActions = 0;
+    for (j = 0; j < FIELD_MOVES_COUNT; j++)
+    {
+        if (IsMoveHM(FieldMove_GetMoveId(j)) && IsFieldMoveUnlocked(j))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+    }
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL2);
+    DisplaySelectionWindow(PARTYWIN_ACTIONS);
+    gTasks[taskId].data[0] = 0xFF;
+    gTasks[taskId].func = Task_HandleSelectionMenuInput;
 }
 
 static void CursorCb_Item(u8 taskId)

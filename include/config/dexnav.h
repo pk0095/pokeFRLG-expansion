@@ -8,8 +8,8 @@
 #define DN_FLAG_SEARCHING             FLAG_UNUSED_0x4A7 // Searching for mon
 #define DN_FLAG_DEXNAV_GET            FLAG_SYS_POKEDEX_GET // DexNav unlocks with the Pokedex
 #define DN_FLAG_DETECTOR_MODE         FLAG_UNUSED_0x4A8 // Allow player to find hidden mons
-#define DN_VAR_SPECIES                VAR_0x40F7 // Registered DexNav species
-#define DN_VAR_STEP_COUNTER           VAR_0x40F8 // Steps for finding hidden Pokemon
+#define DN_VAR_SPECIES                VAR_0x40F7
+#define DN_VAR_STEP_COUNTER           VAR_0x40F8
 
 // Search parameters
 #define DEXNAV_TIMEOUT                  15  // 15 seconds is the time out. Max of 1092 seconds allowed

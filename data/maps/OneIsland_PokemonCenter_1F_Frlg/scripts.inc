@@ -320,6 +320,12 @@ OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass::
 	removeitem ITEM_TRI_PASS
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5
 	additem ITEM_RAINBOW_PASS
+        additem ITEM_AURORA_TICKET
+        setflag FLAG_RECEIVED_AURORA_TICKET
+        setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+        additem ITEM_MYSTIC_TICKET
+        setflag FLAG_RECEIVED_MYSTIC_TICKET
+        setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
 	setflag FLAG_SYS_SEVII_MAP_4567
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM

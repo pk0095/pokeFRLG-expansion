@@ -2,8 +2,21 @@ CeladonCity_DepartmentStore_5F_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_DepartmentStore_5F_EventScript_Gentleman::
-	msgbox CeladonCity_DepartmentStore_5F_Text_ExplainStatEnhancers, MSGBOX_NPC
-	end
+    lock
+    faceplayer
+    goto_if_set FLAG_RECEIVED_MEGA_RING, CeladonCity_DepartmentStore_5F_EventScript_AlreadyGotMegaRing
+    msgbox CeladonCity_DepartmentStore_5F_Text_MegaRingGift
+    giveitem ITEM_MEGA_RING
+    goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
+    setflag FLAG_RECEIVED_MEGA_RING
+    msgbox CeladonCity_DepartmentStore_5F_Text_MegaRingReceived
+    release
+    end
+
+CeladonCity_DepartmentStore_5F_EventScript_AlreadyGotMegaRing::
+    msgbox CeladonCity_DepartmentStore_5F_Text_AlreadyGotMegaRing
+    release
+    end
 
 CeladonCity_DepartmentStore_5F_EventScript_Sailor::
 	msgbox CeladonCity_DepartmentStore_5F_Text_HereForStatEnhancers, MSGBOX_NPC
@@ -36,48 +49,72 @@ CeladonCity_DepartmentStore_5F_XItems::
 	release
 	end
 
-CeladonCity_DepartmentStore_5F_EventScript_ClerkVitamins::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart CeladonCity_DepartmentStore_5F_Vitamins
-	msgbox gText_PleaseComeAgain
-	release
-	end
 
-	.align 2
-CeladonCity_DepartmentStore_5F_Vitamins::
-	.2byte ITEM_HP_UP
-	.2byte ITEM_PROTEIN
-	.2byte ITEM_IRON
-	.2byte ITEM_CALCIUM
-	.2byte ITEM_ZINC
-	.2byte ITEM_CARBOS
-	.2byte ITEM_NONE
-	release
-	end
+CeladonCity_DepartmentStore_5F_EventScript_ClerkMegaStones::
+        lock
+        faceplayer
+        message gText_HowMayIServeYou
+        waitmessage
+        pokemart CeladonCity_DepartmentStore_5F_MegaStones
+        msgbox gText_PleaseComeAgain
+        release
+        end
 
-CeladonCity_DepartmentStore_5F_Text_ExplainStatEnhancers::
-	.string "POKéMON stat enhancers can be\n"
-	.string "bought only here.\p"
-	.string "HP UP increases the base HP of a\n"
-	.string "POKéMON.\p"
-	.string "CALCIUM raises the base SP. ATK\n"
-	.string "stat of one POKéMON.\p"
-	.string "ZINC boosts the base SP. DEF stat\n"
-	.string "of one POKéMON.\p"
-	.string "CARBOS enhances the base SPEED\n"
-	.string "stat.$"
+        .align 2
+CeladonCity_DepartmentStore_5F_MegaStones::
+        .2byte ITEM_VENUSAURITE
+        .2byte ITEM_CHARIZARDITE_X
+        .2byte ITEM_CHARIZARDITE_Y
+        .2byte ITEM_BLASTOISINITE
+        .2byte ITEM_BEEDRILLITE
+        .2byte ITEM_PIDGEOTITE
+        .2byte ITEM_RAICHUNITE_X
+        .2byte ITEM_RAICHUNITE_Y
+        .2byte ITEM_CLEFABLITE
+        .2byte ITEM_ALAKAZITE
+        .2byte ITEM_VICTREEBELITE
+        .2byte ITEM_SLOWBRONITE
+        .2byte ITEM_GENGARITE
+        .2byte ITEM_STEELIXITE
+        .2byte ITEM_KANGASKHANITE
+        .2byte ITEM_STARMINITE
+        .2byte ITEM_SCIZORITE
+        .2byte ITEM_PINSIRITE
+        .2byte ITEM_GYARADOSITE
+        .2byte ITEM_AERODACTYLITE
+        .2byte ITEM_DRAGONINITE
+        .2byte ITEM_MEWTWONITE_X
+        .2byte ITEM_MEWTWONITE_Y
+        .2byte ITEM_HERACRONITE
+        .2byte ITEM_SKARMORITE
+        .2byte ITEM_TYRANITARITE
+        .2byte ITEM_CHIMECHITE
+        .2byte ITEM_LUCARIONITE
+        .2byte ITEM_LUCARIONITE_Z
+        .2byte ITEM_NONE
+
 
 CeladonCity_DepartmentStore_5F_Text_HereForStatEnhancers::
-	.string "I'm here for POKéMON stat\n"
-	.string "enhancers.\p"
-	.string "PROTEIN increases the base ATTACK\n"
-	.string "power.\p"
-	.string "IRON increases the base DEFENSE\n"
-	.string "stat.$"
+    .string "I'm here for POKéMON stat\n"
+    .string "enhancers.\p"
+    .string "PROTEIN increases the base ATTACK\n"
+    .string "power.\p"
+    .string "IRON increases the base DEFENSE\n"
+    .string "stat.$"
 
 CeladonCity_DepartmentStore_5F_Text_Drugstore::
-	.string "5F: DRUGSTORE$"
+    .string "5F: DRUGSTORE$"
 
+CeladonCity_DepartmentStore_5F_Text_MegaRingGift::
+    .string "You look like a skilled POKéMON\n"
+    .string "TRAINER.\p"
+    .string "Allow me to give you something\n"
+    .string "that may help on your journey.$"
+
+CeladonCity_DepartmentStore_5F_Text_MegaRingReceived::
+    .string "It's a MEGA RING!\p"
+    .string "With this, certain POKéMON can\n"
+    .string "MEGA EVOLVE during battle!$"
+
+CeladonCity_DepartmentStore_5F_Text_AlreadyGotMegaRing::
+    .string "Make good use of that MEGA RING.$"

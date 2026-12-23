@@ -475,6 +475,15 @@ static u8 GetVsSeekerResponseInArea(void)
             continue;
         }
 
+        // FRLG trainers have no rematch table entry: make them battleable again
+        if (IS_FRLG && TrainerIdToRematchTableId(gRematchTable, trainerIdx) == -1)
+        {
+            ClearTrainerFlag(trainerIdx);
+            StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
+            trainerWantsRematch = TRUE;
+            continue;
+        }
+
         rematchTrainerIdx = GetRematchTrainerIdVSSeeker(trainerIdx);
         if (rematchTrainerIdx == 0)
         {
@@ -790,7 +799,9 @@ static bool32 HasFightableTrainers(void)
     {
         if (IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[i]))
         {
-            if (!HasTrainerBeenFought(sVsSeeker->trainerInfo[i].trainerIdx) || GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[i].trainerIdx))
+            if (!HasTrainerBeenFought(sVsSeeker->trainerInfo[i].trainerIdx)
+             || (IS_FRLG && TrainerIdToRematchTableId(gRematchTable, sVsSeeker->trainerInfo[i].trainerIdx) == -1)
+             || GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[i].trainerIdx))
                 return TRUE;
         }
     }
