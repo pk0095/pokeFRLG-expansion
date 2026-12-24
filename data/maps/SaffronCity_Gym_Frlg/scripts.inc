@@ -5,6 +5,7 @@ SaffronCity_Gym_EventScript_Sabrina::
 	famechecker FAMECHECKER_SABRINA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_SABRINA, SaffronCity_Gym_Text_SabrinaIntro, SaffronCity_Gym_Text_SabrinaDefeat, SaffronCity_Gym_EventScript_DefeatedSabrina, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM04_FROM_SABRINA, SaffronCity_Gym_EventScript_GiveTM04
+	goto_if_set FLAG_IS_CHAMPION, SaffronCity_Gym_EventScript_LeaderRematch
 	msgbox SaffronCity_Gym_Text_ExplainTM04
 	release
 	end
@@ -255,3 +256,11 @@ SaffronCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+SaffronCity_Gym_EventScript_LeaderRematch::
+	msgbox Gym_Text_LeaderRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SaffronCity_Gym_EventScript_LeaderRematch_End
+	cleartrainerflag TRAINER_LEADER_SABRINA_2
+	trainerbattle_no_intro TRAINER_LEADER_SABRINA_2, Gym_Text_LeaderRematchDefeat
+SaffronCity_Gym_EventScript_LeaderRematch_End::
+	release
+	end

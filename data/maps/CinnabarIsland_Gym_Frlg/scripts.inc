@@ -49,6 +49,7 @@ CinnabarIsland_Gym_EventScript_Blaine::
 	famechecker FAMECHECKER_BLAINE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_BLAINE, CinnabarIsland_Gym_Text_BlaineIntro, CinnabarIsland_Gym_Text_BlaineDefeat, CinnabarIsland_Gym_EventScript_DefeatedBlaine, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM38_FROM_BLAINE, CinnabarIsland_Gym_EventScript_GiveTM38
+	goto_if_set FLAG_IS_CHAMPION, CinnabarIsland_Gym_EventScript_LeaderRematch
 	msgbox CinnabarIsland_Gym_Text_BlainePostBattle
 	release
 	end
@@ -899,3 +900,11 @@ CinnabarIsland_Gym_Text_SorryBadCall::
 	.string "Sorry!\n"
 	.string "Bad call!$"
 
+CinnabarIsland_Gym_EventScript_LeaderRematch::
+	msgbox Gym_Text_LeaderRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CinnabarIsland_Gym_EventScript_LeaderRematch_End
+	cleartrainerflag TRAINER_LEADER_BLAINE_2
+	trainerbattle_no_intro TRAINER_LEADER_BLAINE_2, Gym_Text_LeaderRematchDefeat
+CinnabarIsland_Gym_EventScript_LeaderRematch_End::
+	release
+	end

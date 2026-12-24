@@ -1,10 +1,20 @@
 ViridianCity_Gym_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ViridianCity_Gym_OnTransition
 	.byte 0
+
+ViridianCity_Gym_OnTransition::
+	call_if_set FLAG_IS_CHAMPION, ViridianCity_Gym_EventScript_ShowGiovanni
+	end
+
+ViridianCity_Gym_EventScript_ShowGiovanni::
+	clearflag FLAG_HIDE_VIRIDIAN_GIOVANNI
+	return
 
 ViridianCity_Gym_EventScript_Giovanni::
 	famechecker FAMECHECKER_GIOVANNI, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_GIOVANNI, ViridianCity_Gym_Text_GiovanniIntro, ViridianCity_Gym_Text_GiovanniDefeat, ViridianCity_Gym_EventScript_DefeatedGiovanni, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM26_FROM_GIOVANNI, ViridianCity_Gym_EventScript_GiveTM26
+	goto_if_set FLAG_IS_CHAMPION, ViridianCity_Gym_EventScript_LeaderRematch
 	msgbox ViridianCity_Gym_Text_GiovanniPostBattle
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -275,3 +285,11 @@ ViridianCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+ViridianCity_Gym_EventScript_LeaderRematch::
+	msgbox Gym_Text_LeaderRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, ViridianCity_Gym_EventScript_LeaderRematch_End
+	cleartrainerflag TRAINER_LEADER_GIOVANNI_2
+	trainerbattle_no_intro TRAINER_LEADER_GIOVANNI_2, Gym_Text_LeaderRematchDefeat
+ViridianCity_Gym_EventScript_LeaderRematch_End::
+	release
+	end

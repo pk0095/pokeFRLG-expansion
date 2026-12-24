@@ -5,6 +5,7 @@ CeladonCity_Gym_EventScript_Erika::
 	famechecker FAMECHECKER_ERIKA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_ERIKA, CeladonCity_Gym_Text_ErikaIntro, CeladonCity_Gym_Text_ErikaDefeat, CeladonCity_Gym_EventScript_DefeatedErika, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM19_FROM_ERIKA, CeladonCity_Gym_EventScript_GiveTM19
+	goto_if_set FLAG_IS_CHAMPION, CeladonCity_Gym_EventScript_LeaderRematch
 	famechecker FAMECHECKER_ERIKA, 4
 	msgbox CeladonCity_Gym_Text_ErikaPostBattle
 	release
@@ -235,3 +236,11 @@ CeladonCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+CeladonCity_Gym_EventScript_LeaderRematch::
+	msgbox Gym_Text_LeaderRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeladonCity_Gym_EventScript_LeaderRematch_End
+	cleartrainerflag TRAINER_LEADER_ERIKA_2
+	trainerbattle_no_intro TRAINER_LEADER_ERIKA_2, Gym_Text_LeaderRematchDefeat
+CeladonCity_Gym_EventScript_LeaderRematch_End::
+	release
+	end

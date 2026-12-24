@@ -5,6 +5,7 @@ CeruleanCity_Gym_EventScript_Misty::
 	famechecker FAMECHECKER_MISTY, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_MISTY, CeruleanCity_Gym_Text_MistyIntro, CeruleanCity_Gym_Text_MistyDefeat, CeruleanCity_Gym_EventScript_MistyDefeated, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM03_FROM_MISTY, CeruleanCity_Gym_EventScript_GiveTM03
+	goto_if_set FLAG_IS_CHAMPION, CeruleanCity_Gym_EventScript_LeaderRematch
 	msgbox CeruleanCity_Gym_Text_ExplainTM03
 	release
 	end
@@ -161,3 +162,11 @@ CeruleanCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+CeruleanCity_Gym_EventScript_LeaderRematch::
+	msgbox Gym_Text_LeaderRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeruleanCity_Gym_EventScript_LeaderRematch_End
+	cleartrainerflag TRAINER_LEADER_MISTY_2
+	trainerbattle_no_intro TRAINER_LEADER_MISTY_2, Gym_Text_LeaderRematchDefeat
+CeruleanCity_Gym_EventScript_LeaderRematch_End::
+	release
+	end

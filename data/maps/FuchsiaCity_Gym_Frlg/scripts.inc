@@ -5,6 +5,7 @@ FuchsiaCity_Gym_EventScript_Koga::
 	famechecker FAMECHECKER_KOGA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_KOGA, FuchsiaCity_Gym_Text_KogaIntro, FuchsiaCity_Gym_Text_KogaDefeat, FuchsiaCity_Gym_EventScript_DefeatedKoga, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM06_FROM_KOGA, FuchsiaCity_Gym_EventScript_GiveTM06
+	goto_if_set FLAG_IS_CHAMPION, FuchsiaCity_Gym_EventScript_LeaderRematch
 	msgbox FuchsiaCity_Gym_Text_KogaPostBattle
 	release
 	end
@@ -245,3 +246,11 @@ FuchsiaCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+FuchsiaCity_Gym_EventScript_LeaderRematch::
+	msgbox Gym_Text_LeaderRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FuchsiaCity_Gym_EventScript_LeaderRematch_End
+	cleartrainerflag TRAINER_LEADER_KOGA_2
+	trainerbattle_no_intro TRAINER_LEADER_KOGA_2, Gym_Text_LeaderRematchDefeat
+FuchsiaCity_Gym_EventScript_LeaderRematch_End::
+	release
+	end
