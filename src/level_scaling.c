@@ -149,7 +149,13 @@ enum Species CalculateWildScaledSpecies(enum Species species, u8 level)
 {
 #if B_LEVEL_SCALING_ENABLED && B_WILD_SCALING_ENABLED
     if (sDefaultWildScalingConfig.manageEvolutions)
+    {
+        // Babies stay babies in the wild
+        if (species == SPECIES_WYNAUT || species == SPECIES_SMOOCHUM
+         || species == SPECIES_ELEKID || species == SPECIES_MAGBY)
+            return species;
         return EvolveTrainerSpeciesForLevel(ValidateSpeciesForLevel(species, level), level);
+    }
 #endif
     return species;
 }
@@ -196,8 +202,9 @@ static bool8 IsSpeciesLegalAtLevel(enum Species species, u8 level, u8 depth)
 
             hasPreEvolution = TRUE;
 
-            if (evolutions[j].method == EVO_LEVEL
-             || evolutions[j].method == EVO_LEVEL_BATTLE_ONLY)
+            if ((evolutions[j].method == EVO_LEVEL
+              || evolutions[j].method == EVO_LEVEL_BATTLE_ONLY)
+             && evolutions[j].param != 0)
                 minimumLevel = evolutions[j].param;
             else if (override != NULL)
                 minimumLevel = override->minimumLevel;

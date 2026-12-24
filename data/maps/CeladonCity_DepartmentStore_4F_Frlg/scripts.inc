@@ -39,6 +39,11 @@ CeladonCity_DepartmentStore_4F_Items::
      .2byte ITEM_DAWN_STONE
      .2byte ITEM_BLACK_AUGURITE
      .2byte ITEM_LINKING_CORD
+     .2byte ITEM_METAL_COAT
+     .2byte ITEM_PROTECTOR
+     .2byte ITEM_DRAGON_SCALE
+     .2byte ITEM_ELECTIRIZER
+     .2byte ITEM_MAGMARIZER
      .2byte ITEM_KINGS_ROCK
      .2byte ITEM_GALARICA_CUFF
      .2byte ITEM_GALARICA_WREATH

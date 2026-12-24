@@ -69,6 +69,23 @@ const struct EvolutionOverride gEvolutionOverrides[] =
     { .species = SPECIES_MR_MIME, .minimumLevel = 25 },
     { .species = SPECIES_GALLADE, .minimumLevel = 35 },
 
+    // Cross-gen evolutions
+    { .species = SPECIES_GOLEM_ALOLA, .minimumLevel = 30 },
+    { .species = SPECIES_MAGNEZONE, .minimumLevel = 40 },
+    { .species = SPECIES_ANNIHILAPE, .minimumLevel = 40 },
+    { .species = SPECIES_KLEAVOR, .minimumLevel = 35 },
+    { .species = SPECIES_LICKILICKY, .minimumLevel = 35 },
+    { .species = SPECIES_TANGROWTH, .minimumLevel = 40 },
+    { .species = SPECIES_WEAVILE, .minimumLevel = 40 },
+    { .species = SPECIES_MAMOSWINE, .minimumLevel = 45 },
+    { .species = SPECIES_HONCHKROW, .minimumLevel = 35 },
+    { .species = SPECIES_MISMAGIUS, .minimumLevel = 35 },
+    { .species = SPECIES_AMBIPOM, .minimumLevel = 32 },
+    { .species = SPECIES_YANMEGA, .minimumLevel = 35 },
+    { .species = SPECIES_URSALUNA, .minimumLevel = 45 },
+    { .species = SPECIES_WYRDEER, .minimumLevel = 35 },
+    { .species = SPECIES_DUDUNSPARCE, .minimumLevel = 32 },
+
     // Sentinel - must be last
     { .species = SPECIES_NONE, .minimumLevel = 0 },
 };
